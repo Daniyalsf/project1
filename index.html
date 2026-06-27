@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apex DevOps Dashboard - Real-time monitoring and container management control panel.">
+  <title>Apex DevOps Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon"></div>
+        <h1>Apex <span>DevOps</span></h1>
+        <span class="badge live-badge">LIVE</span>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-icon" aria-label="Toggle Theme">
+          <span class="theme-icon"></span>
+        </button>
+        <div class="system-time" id="system-time">00:00:00</div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="dashboard-grid">
+      <!-- Row 1: System Metrics -->
+      <section class="card metrics-section" id="metrics-card">
+        <div class="card-header">
+          <h2>System Performance</h2>
+          <span class="sub-text">Real-time resource utilization</span>
+        </div>
+        <div class="metrics-grid">
+          <!-- CPU Card -->
+          <div class="metric-item">
+            <div class="metric-info">
+              <span class="metric-label">CPU Usage</span>
+              <span class="metric-value" id="cpu-val">0%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="cpu-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <!-- Memory Card -->
+          <div class="metric-item">
+            <div class="metric-info">
+              <span class="metric-label">Memory Usage</span>
+              <span class="metric-value" id="mem-val">0%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="mem-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <!-- Network Card -->
+          <div class="metric-item">
+            <div class="metric-info">
+              <span class="metric-label">Network Traffic</span>
+              <span class="metric-value" id="net-val">0 Mbps</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="net-bar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 2: Container Management -->
+      <section class="card containers-section" id="containers-card">
+        <div class="card-header">
+          <h2>Container Orchestration</h2>
+          <span class="sub-text">Manage local Docker deployments</span>
+        </div>
+        <div class="container-list" id="container-list">
+          <!-- Containers will be dynamically populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Row 3: Deployment Logs -->
+      <section class="card logs-section" id="logs-card">
+        <div class="card-header">
+          <h2>Deployment & Service Logs</h2>
+          <div class="log-actions">
+            <button id="clear-logs" class="btn btn-secondary btn-sm">Clear</button>
+            <span class="log-status-indicator" id="log-status-dot"></span>
+          </div>
+        </div>
+        <div class="log-console-container">
+          <pre class="log-console" id="log-console"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Apex DevOps Suite. Running in Docker Container.</p>
+      <div class="footer-links">
+        <span class="status-success-text"><span class="dot-green"></span> All Services Operational</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
